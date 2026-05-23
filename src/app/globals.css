@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* The Mother Tree brand palette */
+  --color-off-white: #f2f4f1;
+  --color-sand-light: #e6dbd1;
+  --color-sand: #c4a288;
+  --color-brown: #8a5214;
+  --color-brown-deep: #6b3d0a;
+
+  --color-mint: #d3e1ce;
+  --color-sage: #81a173;
+  --color-forest: #2e4225;
+
+  --color-gold: #c89b5b;
+  --color-gold-light: #e0c194;
+
+  --font-display: "Bodoni Moda", "Bodoni FLF", "Didot", Georgia, serif;
+  --font-body: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, sans-serif;
+  --font-script: "Pinyon Script", "Amsterdam Four", cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light;
+  --bg: #e6dbd1;
+  --text: #6b3d0a;
+}
+
+html,
+body {
+  background: var(--color-sand-light);
+  color: var(--color-brown-deep);
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.005em;
+  font-weight: 400;
+}
+
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+}
+
+/* Subtle paper grain */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: radial-gradient(
+      rgba(107, 61, 10, 0.5) 1px,
+      transparent 1px
+    );
+  background-size: 3px 3px;
+}
+
+/* Thin gold divider line from style guide */
+.divider {
+  display: inline-block;
+  width: 64px;
+  height: 2px;
+  background: var(--color-sand);
+  border-radius: 2px;
+}
+
+.divider-gold {
+  display: inline-block;
+  width: 2px;
+  height: 80px;
+  background: var(--color-brown);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.fade-up {
+  animation: fade-up 0.7s ease-out both;
 }

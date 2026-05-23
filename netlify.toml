@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Increase function timeout for video/audio range requests if needed.
+[functions]
+  node_bundler = "esbuild"

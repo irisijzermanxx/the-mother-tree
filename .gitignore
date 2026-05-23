@@ -36,6 +36,15 @@ yarn-error.log*
 # vercel
 .vercel
 
+# netlify
+.netlify
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local dev user storage (Netlify Blobs in productie)
+data/users.json
+
+# Claude tooling
+.claude/
